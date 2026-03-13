@@ -5,6 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
+requirements.txt
 
 # Virtual environments
+paperprojectenv
 .venv

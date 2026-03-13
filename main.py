@@ -1,6 +1,18 @@
-def main():
-    print("Hello from paperproject!")
+from fastapi import FastAPI
+from src.agents.orchestrator import ResearchOrchestrator
+
+app = FastAPI()
+
+agent = ResearchOrchestrator()
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/search")
+
+def search_papers(query: str):
+
+    results = agent.run(query)
+
+    return {
+        "query": query,
+        "results": results
+    }
